@@ -1,0 +1,57 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Store Procedure</title>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>Name</td>
+            <td>
+                <input type="text" id="txtName" placeholder="Type name" />
+            </td>
+        </tr>
+        <tr>
+            <td>Role</td>
+            <td>
+                <input type="text" id="txtRole" placeholder="Type role" />
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input type="button" id="btnSave" value="Save" />
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#btnSave").click(function () {
+            var oStudent = {
+                Name: $("#txtName").val(),
+                Role: $("#txtRole").val()
+            };
+
+            $.ajax({
+                type: "POST",
+                dataType: "json",
+                url: "/Student/Save",
+                traditional: true,
+                data: JSON.stringify(oStudent),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    oStudent = jQuery.parseJSON(data);
+                    alert("Saved.");
+                }
+            });
+        });
+
+    });
+</script>
